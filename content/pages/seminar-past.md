@@ -1,9 +1,9 @@
-Title: Past Events
-Slug: events-past
-URL: events/past/
-Save_as: events/past/index.html
+Title: Past Speakers
+Slug: seminar-past
+URL: seminar/past/
+Save_as: seminar/past/index.html
 
-[← Current events](/events/)
+[← Current seminar schedule](/seminar/)
 
 [2025-2026](#past-events-for-academic-year-2025-2026) · [2024-2025](#past-events-for-academic-year-2024-2025) · [2023-2024](#past-events-for-academic-year-2023-2024)
 

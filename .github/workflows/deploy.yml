@@ -4,6 +4,10 @@ on:
   push:
     branches-ignore: ["gh-pages"]
   workflow_dispatch:
+  # Weekly rebuild so news (365 days) and publications (5 years) roll into
+  # their archives without a push. Mondays 10:00 UTC.
+  schedule:
+    - cron: "0 10 * * 1"
 
 # Builds the Pelican site and publishes output/ to the gh-pages branch.
 # GitHub Pages is set to "Deploy from a branch: gh-pages / (root)".

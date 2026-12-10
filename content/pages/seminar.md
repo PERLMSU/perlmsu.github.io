@@ -1,13 +1,13 @@
-Title: Events
-Slug: events
+Title: PERL Seminar
+Slug: seminar
 
 PERL hosts a seminar series on physics and STEM education research during the academic year. Seminars are held on Wednesdays at 3:00pm in 1400 BPS and on [Zoom](https://msu.zoom.us/j/96470703707) (Meeting ID: 964 7070 3707, Password: PERSeminar).
 
-To receive seminar announcements, join the PERL mailing list — see [Getting Involved](/getting-involved/).
+To receive seminar announcements, join the PERL mailing list — see [Connect with the Group](/getting-involved/).
 
-Looking for earlier talks? See [Past Events](/events/past/).
+Interested in speaking? See [Speaker Information](/seminar/speakers/). Looking for earlier talks? See [Past Speakers](/seminar/past/).
 
-## Upcoming Events: Academic Year 2026-2027
+## Seminar Schedule: Academic Year 2026-2027
 
 ### The Impact of OPTYCs and Its Future
 

@@ -45,7 +45,7 @@
           {% set label, url = item[0], item[1] %}
           {% set children = item[2] if item | length > 2 else [] %}
           {% if children %}
-          {% set section = url.rsplit('/', 2)[0] + '/' %}
+          {% set section = '/' + url.split('/')[1] + '/' %}
           <li class="has-submenu">
             <a href="{{ url }}" {% if current.startswith(section) %}class="active"{% endif %}>{{ label }}</a>
             <button class="submenu-toggle" aria-expanded="false">

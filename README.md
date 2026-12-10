@@ -34,17 +34,25 @@ uv run pelican content -s pelicanconf.py
 
 | Page | File |
 | --- | --- |
-| Home | `content/pages/home.md` |
-| People | `content/pages/people.md` |
-| Events (current) | `content/pages/events.md` |
-| Past events | `content/pages/events-past.md` |
-| News | `content/posts/` (one file per post) |
-| Research Areas | `content/pages/research-areas.md` |
-| Research Projects | `content/pages/research-projects.md` |
-| Curriculum Development | `content/pages/curriculum.md` |
-| Community Partnerships | `content/pages/partnerships.md` |
-| Publications | `content/pages/pubs.md` (generated, see [Publications](#-publications)) |
-| Getting Involved | `content/pages/getting-involved.md` |
+| Home (About, Values, Mission) | `content/pages/home.md` |
+| People → Current Members | `content/pages/people.md` |
+| People → Alumni | `content/pages/people-alumni.md` |
+| People → Community Partnerships | `content/pages/people-partnerships.md` |
+| Research → Areas | `content/pages/research-areas.md` |
+| Research → Projects | `content/pages/research-projects.md` |
+| Research → Curriculum & Pedagogy | `content/pages/research-curriculum.md` |
+| News (recent and archive) | `content/posts/` (one file per post) |
+| PERL Seminar → Schedule | `content/pages/seminar.md` |
+| PERL Seminar → Speaker Information | `content/pages/seminar-speakers.md` |
+| PERL Seminar → Past Speakers | `content/pages/seminar-past.md` |
+| Publications (current and archive) | `content/pages/pubs.md` (generated, see [Publications](#-publications)) |
+| Publications → Dissertations | `content/pages/pubs-dissertations.md` |
+| Getting Involved → Prospective PhD Students | `content/pages/getting-involved-phd.md` |
+| Getting Involved → Current Positions | `content/pages/getting-involved-positions.md` |
+| Getting Involved → Connect with the Group | `content/pages/getting-involved-connect.md` |
+| Resources | `content/pages/resources.md` |
+
+Old URLs (`/events/`, `/events/past/`, `/partnerships/`, `/curriculum/`) redirect to their new homes via the pages in `content/pages/redirects/`.
 
 Other folders:
 
@@ -64,7 +72,7 @@ grep -rn TODO content/pages
 
 ### Adding a person
 
-Add an entry under the right section of `content/pages/people.md` (Faculty, Researchers, Research Associates, Graduate Students, Undergraduate Students, Affiliates and Collaborators, or Alumni):
+Add an entry under the right section of `content/pages/people.md` (Faculty, Researchers, Research Associates, Graduate Students, Undergraduate Students, or Affiliates and Collaborators). Alumni go in `content/pages/people-alumni.md`:
 
 ```markdown
 #### Firstname Lastname
@@ -90,11 +98,11 @@ Summary: One or two sentences shown on the news index page.
 Full post content starts here...
 ```
 
-`Author` and `Summary` are optional, and every slug must be unique. The post appears at `/news/{year}/{slug}/`. The `/news/` page shows posts from the last 3 calendar years; older posts move to `/news/archive/` automatically on the next build (change `NEWS_RECENT_YEARS` in `pelicanconf.py` to adjust).
+`Author` and `Summary` are optional, and every slug must be unique. The post appears at `/news/{year}/{slug}/`. The `/news/` page shows posts from the last 365 days; older posts move to `/news/archive/` automatically. The site rebuilds every Monday, so this happens without a push (change `NEWS_RECENT_DAYS` in `pelicanconf.py` to adjust).
 
 ### Adding a seminar
 
-Add the talk to the top of the current academic year in `content/pages/events.md`, following the existing entries. At the end of the academic year, move that year's section to the top of `content/pages/events-past.md` and add it to the year links at the top of that page.
+Add the talk to the top of the current academic year in `content/pages/seminar.md`, following the existing entries. At the end of the academic year, move that year's section to the top of `content/pages/seminar-past.md` and add it to the year links at the top of that page.
 
 ## 📚 Publications
 
@@ -102,6 +110,8 @@ The publications page is built from BibTeX files in two steps:
 
 1. `bin/dedupe_bib.py` merges every `.bib` file in `content/assets/bib/` into `group_publications.bib`, using Claude to find duplicates.
 2. `bin/create_pubs.py` formats `group_publications.bib` in APA style and writes `content/pages/pubs.md`, grouped by year.
+
+At build time, `plugins/pubs_split` keeps the last five calendar years on `/pubs/` and moves older years to `/pubs/archive/` (change `PUBS_RECENT_YEARS` in `pelicanconf.py` to adjust). Include papers and reports, not talks or posters. Dissertations are listed by hand in `content/pages/pubs-dissertations.md`.
 
 To add publications, put a new or updated `.bib` file (for example, an export from Google Scholar or Zotero) in `content/assets/bib/` and run both steps.
 
