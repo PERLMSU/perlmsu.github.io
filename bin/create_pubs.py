@@ -3,9 +3,11 @@
 
 Formats content/assets/bib/group_publications.bib (written by
 bin/dedupe_bib.py) in APA style with pandoc's citeproc, groups the references
-by year (newest first), and overwrites pubs.md, including the year links at
-the top. pandoc comes from the pypandoc-binary package, so no system install
-is needed.
+by year (newest first), and overwrites pubs.md. Year links and the split into
+/pubs/ (recent) and /pubs/archive/ (older) happen at build time in
+plugins/pubs_split. Talks and posters do not belong in the bib; reports may.
+
+pandoc comes from the pypandoc-binary package, so no system install is needed.
 
 Usage:
   uv run python bin/create_pubs.py              # overwrite content/pages/pubs.md
@@ -60,7 +62,12 @@ def main() -> None:
         years.append("Unknown")
 
     lines = ["Title: Publications", "Slug: pubs", ""]
-    lines += [" · ".join(f"[{y}](#{y.lower()})" for y in years), ""]
+    lines += [
+        "Publications from the last five years. Older work is in the "
+        "[publications archive](/pubs/archive/); PhD theses are listed under "
+        "[dissertations](/pubs/dissertations/).",
+        "",
+    ]
     for year in years:
         lines += [f"## {year}", ""]
         for ref in year_refs[year]:

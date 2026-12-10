@@ -3,7 +3,7 @@
 {% block title %}News Archive | {{ SITENAME }}{% endblock %}
 
 {% block body %}
-{% set archived = articles | rejectattr('date.year', 'ge', NEWS_ARCHIVE_BEFORE) | list %}
+{% set archived = articles | news_archived %}
 {% set years = archived | groupby('date.year') | reverse | list %}
 <main id="main-content" class="page-content typeset">
   <h1 class="page-title">News Archive</h1>

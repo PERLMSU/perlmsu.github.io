@@ -1,29 +1,27 @@
-Title: Getting Involved
+Title: Connect with the Group
 Slug: getting-involved
 
 ## Join our mailing list
 
 Interested in PERL events and seminars? Consider joining our mailing list. Send an email to [listserv@list.msu.edu](mailto:listserv@list.msu.edu?body=JOIN%20perl) with the message: `JOIN perl`
 
-Once approved, you will begin receiving emails about PERL [events and seminars](/events/).
+Once approved, you will begin receiving emails about PERL [seminars](/seminar/).
 
 ## Undergraduate research
 
 Undergraduate students interested in working with PERL on research projects are encouraged to contact any [member of the PERL faculty](/people/#faculty). Our group has a number of research projects for undergraduates for which students may volunteer or earn course credit (through PHY 405). A limited number of paid positions are typically available after one semester of either volunteering or taking course credit.
 
-## Doctoral research
+## Prospective PhD students
 
-Graduate students interested in exploring research with PERL are encouraged to contact [all members of the PERL faculty](/people/#faculty) as we collectively discuss taking on new doctoral students. This includes current and future MSU students.
+See [Prospective PhD Students](/getting-involved/phd/) for how to apply and who to contact.
 
-## PHY 905: Physics Education Research
+## PHY 484/904: Physics Education Research Seminar
 
-Interested undergraduate and graduate students are encouraged to take PHY 905: Physics Education Research, a special topics course that surveys the state of the research field.
+Interested undergraduate and graduate students are encouraged to take PHY 484/904, a course that surveys the state of the research field. See [Curriculum & Pedagogy Development](/research/curriculum/#phy-484904-physics-education-research-seminar).
 
-*TODO: add the next semester PHY 905 will be offered (the old site listed Spring 2020).*
+## Open positions
 
-## Currently available positions
-
-*TODO: list open positions, or remove this section.*
+See [Current Available Positions](/getting-involved/positions/).
 
 ## Contact us
 

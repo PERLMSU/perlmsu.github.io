@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, timedelta
 
 AUTHOR = "PERL"
 SITENAME = "PERL@MSU"
@@ -9,7 +9,7 @@ SITE_DESCRIPTION = """
 We study how students learn physics and engage in physics practice, from pre-college to post-graduate.
 <br><br>
 Want to hear about our seminars, or interested in joining us?<br>
-See <a href="/getting-involved/">Getting Involved</a> or<br>
+See <a href="/getting-involved/">Connect with the Group</a> or<br>
 email us at <a href="mailto:perl@msu.edu">perl@msu.edu</a>.
 """
 
@@ -26,10 +26,26 @@ DIRECT_TEMPLATES = ["news", "news_archive"]
 NEWS_SAVE_AS = "news/index.html"
 NEWS_ARCHIVE_SAVE_AS = "news/archive/index.html"
 
-# /news/ lists posts from the last NEWS_RECENT_YEARS calendar years (including
-# this one); older posts are listed at /news/archive/. Rolls over automatically.
-NEWS_RECENT_YEARS = 3
-NEWS_ARCHIVE_BEFORE = date.today().year - NEWS_RECENT_YEARS + 1
+# /news/ lists posts from the last NEWS_RECENT_DAYS days; older posts are
+# listed at /news/archive/. The cutoff is computed from the build date, and the
+# deploy workflow rebuilds weekly, so posts roll into the archive on their own.
+NEWS_RECENT_DAYS = 365
+NEWS_CUTOFF = date.today() - timedelta(days=NEWS_RECENT_DAYS)
+
+
+def news_recent(articles):
+    return [a for a in articles if a.date.date() >= NEWS_CUTOFF]
+
+
+def news_archived(articles):
+    return [a for a in articles if a.date.date() < NEWS_CUTOFF]
+
+
+JINJA_FILTERS = {"news_recent": news_recent, "news_archived": news_archived}
+
+# /pubs/ lists the last PUBS_RECENT_YEARS calendar years (including this one);
+# older years are moved to /pubs/archive/ by plugins/pubs_split.
+PUBS_RECENT_YEARS = 5
 
 STATIC_PATHS = ["assets"]
 
@@ -41,17 +57,36 @@ THEME = "themes"
 # Each item is (label, url) or (label, url, [(label, url), ...]) for a dropdown
 MENUITEMS = [
     ("Home", "/"),
-    ("People", "/people/"),
-    ("Events", "/events/"),
-    ("News", "/news/"),
+    ("People", "/people/", [
+        ("Current Members", "/people/"),
+        ("Alumni", "/people/alumni/"),
+        ("Community Partnerships", "/people/partnerships/"),
+    ]),
     ("Research", "/research/areas/", [
         ("Research Areas", "/research/areas/"),
         ("Research Projects", "/research/projects/"),
+        ("Curriculum & Pedagogy", "/research/curriculum/"),
     ]),
-    ("Curriculum Development", "/curriculum/"),
-    ("Community Partnerships", "/partnerships/"),
-    ("Publications", "/pubs/"),
-    ("Getting Involved", "/getting-involved/"),
+    ("News", "/news/", [
+        ("Recent News", "/news/"),
+        ("News Archive", "/news/archive/"),
+    ]),
+    ("PERL Seminar", "/seminar/", [
+        ("Seminar Schedule", "/seminar/"),
+        ("Speaker Information", "/seminar/speakers/"),
+        ("Past Speakers", "/seminar/past/"),
+    ]),
+    ("Publications", "/pubs/", [
+        ("Current Publications", "/pubs/"),
+        ("Publications Archive", "/pubs/archive/"),
+        ("Dissertations", "/pubs/dissertations/"),
+    ]),
+    ("Getting Involved", "/getting-involved/", [
+        ("Prospective PhD Students", "/getting-involved/phd/"),
+        ("Current Positions", "/getting-involved/positions/"),
+        ("Connect with the Group", "/getting-involved/"),
+    ]),
+    ("Resources", "/resources/"),
 ]
 
 PAGE_URL = "{slug}/"
@@ -76,7 +111,7 @@ TAG_SAVE_AS = ""
 INDEX_SAVE_AS = ""
 
 PLUGIN_PATHS = ["plugins"]
-PLUGINS = ["pelican.plugins.sitemap", "accessible_tables"]
+PLUGINS = ["pelican.plugins.sitemap", "accessible_tables", "pubs_split"]
 
 SITEMAP = {
     "format": "xml",
